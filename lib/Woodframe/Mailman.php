@@ -20,6 +20,7 @@ class Mailman
     {
 
         self::$Mail = new PHPMailer(true);
+        self::$Mail->CharSet = 'UTF-8';
         // Debug mode
         // $this->Mail->SMTPDebug  = 4;
 
