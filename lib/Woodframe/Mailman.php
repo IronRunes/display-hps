@@ -38,6 +38,7 @@ class Mailman
 
         // Sender settings
         self::$Mail->setFrom($_SERVER['APPEMAIL'], $_SERVER['APPNAME']);
+        self::$Mail->Sender = trim($_SERVER['MAIL_RETURN_PATH'] ?? '') ?: $_SERVER['APPEMAIL'];
 
         self::$Mail->isHTML(true);
         self::$Mail->addAddress($to);
