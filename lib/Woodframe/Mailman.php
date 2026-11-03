@@ -27,7 +27,10 @@ class Mailman
         self::$Mail->isSMTP();
         self::$Mail->Host = $_SERVER['MAIL_SMTP_HOST'];
         self::$Mail->SMTPAuth = true;
-        self::$Mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+
+        //self::$Mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        self::$Mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+
         self::$Mail->Username = $_SERVER['MAIL_SMTP_USERNAME'];
         self::$Mail->Password = $_SERVER['MAIL_SMTP_PASSWORD'];
         self::$Mail->Port = $_SERVER['MAIL_SMTP_PORT'];
