@@ -1,9 +1,17 @@
-name: Deploy test
+name: Deploy HPS
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-hps
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -17,7 +25,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           extensions: pdo, pdo_mysql, fileinfo
           coverage: none
 
