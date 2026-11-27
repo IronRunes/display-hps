@@ -32,3 +32,6 @@ Thumbs.db
 
 # Generated documentation site
 /site/
+
+# Scripts & Migrations
+/php-exe/

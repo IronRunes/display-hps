@@ -1,0 +1,827 @@
+@layer theme {
+
+    main#main-content {
+        min-height: calc(100vh - var(--header-height) - var(--footer-height));
+    }
+    hr {
+        border: 0;
+        background-color: var(--color-border-brand);
+        height: 1px;
+    }
+
+    figure img {
+        border: 2px solid var(--color-border-brand);
+        padding: calc(var(--spacing) / 4);
+        box-shadow: var(--box-shadow);
+    }
+
+
+    .badge {
+        background-color: var(--color-secondary-dark);
+        color: var(--color-accent-hover);
+        font-size: var(--fontsize--1);
+        font-family: var(--monospace-font-family);
+        text-transform: uppercase;
+        letter-spacing: 0.1rem;
+
+        &.badge-status {
+            &.status-active { background-color: var(--color-utility-success); color: var(--color-on-success); }
+            &.status-inactive { background-color: var(--color-secondary); color: var(--color-on-secondary); }
+        }
+        &.badge-role {
+            &.role-admin { background-color: var(--color-utility-info); color: var(--color-on-info); }
+            &.role-editor { background-color: var(--color-utility-info); color: var(--color-on-info); }
+            &.role-user { background-color: var(--color-utility-info); color: var(--color-on-info); }
+        }
+    }
+
+    .gallery-thumbnail {
+        display: block;
+        width: 100px;
+        height: 140px;
+        object-fit: contain;
+        background: var(--color-background, #fefaf3);
+        border: 1px solid var(--color-border-brand, #c5960b);
+        border-radius: 4px;
+
+        &:not(.is_visible){
+            filter: grayscale(90%);
+        }
+    }
+
+    /** Display Index Page **/
+    .panel-endpoint {
+        border-bottom: 1px solid var(--color-border-brand);
+        &:hover {
+            background-color: var(--color-surface);
+        }
+
+        .endpoint-copy {
+            input {
+                width: 60%;
+                border-radius: 0;
+                border-color: var(--color-text);
+                border-style: solid;
+                border-width: 1px;
+                font-size: var(--fontsize-0);
+                padding: 0.375rem 0.25rem;
+                &:hover, &:focus, &:active {
+                    outline: 2px solid var(--color-border-brand);
+                    border: 1px solid var(--color-border-brand);
+                }
+                & + .button {
+                    padding: 0.375rem 0.25rem;
+                    background: none; color: var(--hps-purple);
+                    font-size: var(--fontsize-0);
+                    border: none;
+                }
+            }
+        }
+    }
+
+    /** DISPLAY RULES **/
+    #display-main-content {
+        .notice-section {
+            text-align: center;
+            h2 {
+                text-align: center;
+                font-size: var(--fontsize-2);
+                color: var(--hps-gold);
+                font-weight: normal;
+                text-transform: uppercase;
+
+                margin-block-end: calc(var(--spacing) / 2);
+                span.italics {
+                    font-family: var(--subheading-font-family);
+                }
+            }
+        }
+        .notice-wrapper {
+            padding-block: var(--spacing);
+            padding-inline: calc(var(--spacing) + (var(--spacing) / 4));
+            border: 1.5px solid var(--hps-purple);
+            h3 {
+                font-size: var(--fontsize-6);
+                font-weight: 600; /** Semibold **/
+                margin-block-end: var(--spacing);
+                text-align: center;
+                em {
+                    font-family: var(--subheading-font-family);
+                    font-weight: normal;
+                }
+            }
+
+            p {
+                font-size: var(--fontsize-1);
+                margin-block-end: 0;
+                text-align: center;
+
+                em {
+                    font-style: italic;
+                }
+            }
+        }
+    }
+
+
+    /** Gallery **/
+    body.display-gallery {
+        display: block;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: #FEFAF3;
+        background: linear-gradient(0deg,
+            var(--color-background) 0%,
+            var(--color-background) 40%,
+            var(--hps-purple) 40%,
+            var(--hps-purple) 60%,
+            var(--color-background) 60%,
+            var(--color-background) 100%);
+    }
+
+    .gallery-player {
+        /* Dimensionamento iniziale per volantini A4 portrait */
+        --deck-card-width: min(60vw, 58cqh);
+        --deck-card-ratio: 210 / 297;
+
+        /* Primo piano */
+        --deck-front-x: -15%;
+        --deck-front-y: 0%;
+        --deck-front-scale: 1;
+        --deck-front-angle: 0deg;
+        --deck-front-opacity: 1;
+
+        /* Carta successiva */
+        --deck-back-x: 15%;
+        --deck-back-y: 0%;
+        --deck-back-scale: 0.65;
+        --deck-back-angle: 0deg;
+        --deck-back-opacity: 1;
+
+        /* Uscita */
+        --deck-exit-x: -80%;
+        --deck-exit-y: 0%;
+        --deck-exit-scale: 0.65;
+        --deck-exit-angle: -2deg;
+        --deck-exit-opacity: 0;
+
+        /* Tempi */
+        --deck-depart-duration: 700ms;
+        --deck-return-duration: 800ms;
+        --deck-reveal-duration: 600ms;
+        --deck-return-fade-duration: 400ms;
+        --deck-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+        box-sizing: border-box;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .gallery-player[data-layout="landscape"] {
+        --deck-card-width: min(70cqw, 110cqh);
+        --deck-card-ratio: 297 / 210;
+    }
+
+    .gallery-stage {
+        container-type: size;
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .gallery-card {
+        --card-x: 0%;
+        --card-y: 0%;
+        --card-scale: 1;
+        --card-angle: 0deg;
+
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: var(--deck-card-width);
+        aspect-ratio: var(--deck-card-ratio);
+        transform-origin: center;
+        transform:
+                translate(-50%, -50%)
+                translate(var(--card-x), var(--card-y))
+                rotate(var(--card-angle))
+                scale(var(--card-scale));
+    }
+
+    .gallery-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        box-shadow: 0.5rem 0.5rem 1rem 0 rgba(0,0,0,0.50);
+    }
+
+    .gallery-card[data-state="hidden"] {
+        visibility: hidden;
+        z-index: 0;
+    }
+
+    .gallery-card[data-state="back"] {
+        --card-x: var(--deck-back-x);
+        --card-y: var(--deck-back-y);
+        --card-scale: var(--deck-back-scale);
+        --card-angle: var(--deck-back-angle);
+        opacity: var(--deck-back-opacity);
+        z-index: 1;
+    }
+
+    .gallery-card[data-state="front"] {
+        opacity: var(--deck-front-opacity);
+        z-index: 2;
+    }
+
+    .gallery-player--deck .gallery-card[data-state="front"] {
+        --card-x: var(--deck-front-x);
+        --card-y: var(--deck-front-y);
+        --card-scale: var(--deck-front-scale);
+        --card-angle: var(--deck-front-angle);
+    }
+
+    .gallery-progress {
+        height: 1rem;
+        background: rgb(197 150 11 / 12%);
+    }
+
+    .gallery-progress[hidden] {
+        display: none;
+    }
+
+    .gallery-progress > span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--hps-gold);
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+
+    /** Weather **/
+    body.display-weather {
+        display: block;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .weather-display {
+        /* Immagini provvisorie */
+        --weather-background-day: url("/assets/raster/day.webp");
+        --weather-background-night: url("/assets/raster/night.webp");
+
+        --weather-background-position: center;
+        --weather-overlay-top: 0.65;
+        --weather-overlay-bottom: 0.95;
+
+
+        --weather-padding: 3.5cqmin;
+        --weather-section-gap: 4cqmin;
+        --weather-icon-size: 6cqmin;
+        --weather-current-size: 14cqmin;
+
+        box-sizing: border-box;
+        position: relative;
+        isolation: isolate;
+        container-type: size;
+
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+
+        overflow: hidden;
+        color: oklch(0.986 0.01 81.795); /* #FEFAF3 */
+        background-color: oklch(0.197 0.018 312.72); /* #18131B */
+    }
+
+    /* Sfondo fotografico */
+    .weather-display::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+
+        background-position: var(--weather-background-position);
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .weather-display[data-period="day"]::before {
+        background-image: var(--weather-background-day);
+    }
+
+    .weather-display[data-period="night"]::before {
+        background-image: var(--weather-background-night);
+    }
+
+    /* Oscuramento indipendente dalla fotografia */
+    .weather-display::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+
+        background: linear-gradient(
+                to bottom,
+                rgb(0 0 0 / var(--weather-overlay-top)),
+                rgb(0 0 0 / var(--weather-overlay-bottom))
+        );
+
+    }
+
+    .weather-display,
+    .weather-display * {
+        box-sizing: border-box;
+    }
+
+    .weather-display__content {
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        align-content: stretch;
+        gap: var(--weather-section-gap);
+
+        height: 100%;
+        padding: var(--weather-padding);
+        text-align: center;
+
+        font-size: 2.5cqmin;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+    }
+
+    .weather-display :where(h1, h2, p, ol) {
+        margin: 0;
+    }
+
+    .weather-display ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    .weather-display img {
+        display: block;
+        object-fit: contain;
+    }
+
+    .weather-display [hidden] {
+        display: none;
+    }
+
+    /* Oggi */
+    .weather-current {
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 1cqmin;
+    }
+
+    .weather-current__date {
+        font-size: 3.5cqmin;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .weather-current__temperature {
+        font-size: var(--weather-current-size);
+        line-height: 1;
+    }
+
+    .weather-current__range {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: 0.4em;
+        font-size: 2.4cqmin;
+    }
+
+    .weather-current__icon {
+        width: var(--weather-icon-size);
+        height: var(--weather-icon-size);
+    }
+
+    /* Prossime otto ore */
+    .weather-hours__list {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 1cqmin;
+    }
+
+    .weather-hour {
+        display: grid;
+        justify-items: center;
+        align-content: start;
+        gap: 0.8cqmin;
+        min-width: 0;
+    }
+
+    .weather-hour time {
+        white-space: nowrap;
+    }
+
+    .weather-hour__icon {
+        width: var(--weather-icon-size);
+        height: var(--weather-icon-size);
+    }
+
+    .weather-hour__rain {
+        min-height: 1.2em;
+        font-size: 1.4cqmin;
+    }
+
+    .weather-hour__temperature {
+        font-size: 2.7cqmin;
+    }
+
+    /* Domani e dopodomani */
+    .weather-days {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        min-height: 0;
+    }
+
+    .weather-day {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 2cqmin;
+        min-width: 0;
+        padding-inline: 2cqmin;
+    }
+
+    .weather-day + .weather-day {
+        border-left: 1px solid oklch(0.699 0.141 85.726); /* #C5960B */
+    }
+
+    .weather-day__summary {
+        display: grid;
+        justify-items: center;
+        gap: 1cqmin;
+    }
+
+    .weather-day__summary h2 {
+        font-size: 2.3cqmin;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .weather-day__temperature {
+        font-size: 6cqmin;
+        line-height: 1;
+    }
+
+    .weather-day__range {
+        font-size: 1.9cqmin;
+    }
+
+    .weather-day__icon {
+        width: 4.5cqmin;
+        height: 4.5cqmin;
+    }
+
+    .weather-day__slots {
+        display: grid;
+        gap: 1.6cqmin;
+    }
+
+    .weather-slot {
+        display: grid;
+        grid-template-columns: auto 3.5cqmin auto;
+        align-items: center;
+        justify-content: center;
+        gap: 1cqmin;
+
+        font-size: 2.4cqmin;
+        white-space: nowrap;
+    }
+
+    .weather-slot img {
+        width: 3.5cqmin;
+        height: 3.5cqmin;
+    }
+
+    /* Messaggio in assenza di cache */
+    .weather-unavailable {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        margin: 0;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    /* Vertical */
+    @container (max-aspect-ratio: 4 / 5) {
+        .weather-display__content {
+            grid-template-rows: auto auto minmax(0, 1fr);
+            gap: 5cqmin;
+            padding: 5cqmin;
+            font-size: 3.5cqmin;
+        }
+
+        .weather-current__date {
+            font-size: 4.5cqmin;
+        }
+
+        .weather-current__temperature {
+            font-size: 20cqmin;
+        }
+
+        .weather-current__range {
+            font-size: 3.5cqmin;
+        }
+
+        .weather-current__icon {
+            width: 9cqmin;
+            height: 9cqmin;
+        }
+
+        .weather-hours__list {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            row-gap: 3cqmin;
+        }
+
+        .weather-hour__icon {
+            width: 8cqmin;
+            height: 8cqmin;
+        }
+
+        .weather-hour__rain {
+            font-size: 2.3cqmin;
+        }
+
+        .weather-hour__temperature {
+            font-size: 3.7cqmin;
+        }
+
+        .weather-days {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .weather-day {
+            padding: 3cqmin 0;
+        }
+
+        .weather-day + .weather-day {
+            border-left: 0;
+            border-top: 1px solid oklch(0.699 0.141 85.726); /* #C5960B */
+        }
+
+        .weather-day__summary h2 {
+            font-size: 3.5cqmin;
+        }
+
+        .weather-day__temperature {
+            font-size: 9cqmin;
+        }
+
+        .weather-day__range {
+            font-size: 2.7cqmin;
+        }
+
+        .weather-day__icon {
+            width: 7cqmin;
+            height: 7cqmin;
+        }
+
+        .weather-slot {
+            grid-template-columns: auto 5cqmin auto;
+            font-size: 3.5cqmin;
+        }
+
+        .weather-slot img {
+            width: 5cqmin;
+            height: 5cqmin;
+        }
+    }
+
+    /** clocks **/
+    body.display-clocks {
+        display: block;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .clocks-display {
+        --clock-rows: 1;
+        --clock-padding: 4cqmin;
+        --clock-column-gap: 4cqmin;
+        --clock-row-gap: 5cqmin;
+        --clock-label-gap: 2cqmin;
+        --clock-label-size: 3.5cqmin;
+
+        container-type: size;
+
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+
+        color: oklch(0.312 0.14 333.146); /* #56004E */
+        background: oklch(0.986 0.01 81.795); /* #FEFAF3 */
+    }
+
+    .clocks-display,
+    .clocks-display * {
+        box-sizing: border-box;
+    }
+
+    .clocks-display[data-clock-count="4"],
+    .clocks-display[data-clock-count="5"],
+    .clocks-display[data-clock-count="6"] {
+        --clock-rows: 2;
+    }
+
+    .clocks-display__grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        align-content: center;
+
+        column-gap: var(--clock-column-gap);
+        row-gap: var(--clock-row-gap);
+
+        width: 100%;
+        height: 100%;
+        padding: var(--clock-padding);
+    }
+
+    .display-clock {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--clock-label-gap);
+
+        flex: 0 0 calc(
+                (100% - 2 * var(--clock-column-gap)) / 3
+        );
+
+        height: calc(
+                (100% - (var(--clock-rows) - 1) * var(--clock-row-gap))
+                / var(--clock-rows)
+        );
+
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        position: relative;
+    }
+
+    /* Con uno o due orologi distribuiamo lo spazio disponibile. */
+    .clocks-display[data-clock-count="1"] .display-clock {
+        flex-basis: 100%;
+    }
+
+    .clocks-display[data-clock-count="2"] .display-clock {
+        flex-basis: calc(
+                (100% - var(--clock-column-gap)) / 2
+        );
+    }
+
+    .display-clock__dial {
+        position: relative;
+        flex: 0 1 auto;
+        width: 100%;
+        aspect-ratio: 1;
+        min-height: 0;
+        max-height: 100%;
+    }
+
+    .display-clock__dial > svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .display-clock__label {
+        z-index: 1;
+        margin: 0;
+        text-align: center;
+        font-size: var(--clock-label-size);
+        font-weight: 500;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        pointer-events: none;
+    }
+
+    .clocks-display [hidden] {
+        display: none;
+    }
+
+    .clocks-display__empty {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        margin: 0;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .clocks-unavailable {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        margin: 0;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    article[data-clock-skin="square"] h2 {
+        font-size: 2.5cqmin;
+        color: var(--hps-gold);
+        font-family: var(--body-font-family);
+        text-transform: uppercase;
+    }
+
+    article[data-clock-skin="round"] h2 {
+        font-size: 2.5cqmin;
+        color: var(--hps-purple);
+        font-family: var(--body-font-family);
+        text-transform: uppercase;
+    }
+
+
+    .room-display [hidden],
+    .rooms-display [hidden] {
+        display: none;
+    }
+    .rooms-display,
+    .room-display {
+        article {
+            padding: 1.5rem;
+            border: 1px solid var(--hps-gold);
+            margin-block: 3lh;
+            header {
+                position: relative;
+                text-align: center;
+                display: flex;
+                justify-content: center;
+                h1 {
+                    display: inline-block;
+                    position: absolute;
+                    margin-block-start: -1lh;
+                    background-color: var(--color-background);
+                    padding-inline: 1rem;
+                    color: var(--hps-purple);
+                    font-family: var(--subheading-font-family);
+                    text-transform: uppercase;
+                    font-weight: 500;
+                    letter-spacing: -0.01rem;
+                    font-size: var(--fontsize-4);
+                }
+            }
+            h2 {
+                text-align: center;
+                font-size: var(--fontsize-6);
+                text-wrap: pretty;
+            }
+
+            .room-display__event
+            {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                text-align: center;
+            }
+
+            .room-display__schedule{
+                font-size: var(--fontsize-2);
+                margin-block: 1.5rem 0;
+                & > time {
+                    margin-inline-end: 1.5rem;
+                    text-transform: capitalize;
+                }
+            }
+        }
+
+    }
+}

@@ -17,7 +17,7 @@
             align-items: center;
             justify-content: center;
             img {
-                aspect-ratio: 1 / 1;
+
                 margin-inline-end: 1rem;
             }
             &:hover {
@@ -84,14 +84,13 @@
         figcaption {
             padding-block: 1.5rem;
             margin-block-start: 0;
-            font-family: var(--body-italic-font-family);;
-            font-style: italic;
+            font-family: var(--body-italic-font-family);
             color: var(--color-secondary);
         }
     }
 
     main > section {
-        border-inline: 1px solid var(--color-border);
+        /*border-inline: 1px solid var(--color-border);*/
     }
 
     main > section.breakout {
@@ -485,6 +484,42 @@
             font-family: var(--body-italic-font-family);
             max-width: 80%;
         }
+    }
+
+    .element-visibility-0 {
+        text-align: center;
+        background-color: var(--color-utility-warning);
+        color: var(--color-on-warning);
+    }
+    .element-visibility-1 {
+        text-align: center;
+        background-color: var(--color-utility-success);
+        color: var(--color-on-success);
+    }
+
+    form.object-ordering {
+        margin-block-start: 0;
+        display: flex;
+        flex-direction: row;
+        align-items: end;
+        justify-content: flex-end;
+
+        button + button {
+            margin-inline-start: 0;
+        }
+        button:disabled {
+            background-color: var(--color-background);
+            color: var(--color-text);
+            opacity: 0.5;
+            &:hover {
+                cursor: default;
+                outline: none;
+            }
+        }
+    }
+
+    th.td-align-end {
+        text-align: right;
     }
 }
 

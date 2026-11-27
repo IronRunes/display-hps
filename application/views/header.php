@@ -1,7 +1,7 @@
 <header id="main-header" data-responsive-nav>
-    <a href="/" class="navbar-brand" aria-label="Loom73 Logo - Back to homepage">
-        <img src="/assets/loom73.svg" width="32" height="32" alt="Loom73 Logo - Back to homepage">
-        Loom73
+    <a href="/" class="navbar-brand" aria-label="Display Manager - Hotel Ponte Sisto: Homepage">
+        <img src="/assets/logo-ponte-sisto-hr.svg" width="143" height="30" alt="Display Manager - Hotel Ponte Sisto">
+        <span class="sr-only">Display Manager</span>
     </a>
     <button class="navbar-toggler" type="button" aria-controls="main-navigation" aria-expanded="false" data-nav-toggle>
         <i class="stitch stitch--menu color-text x1.5" aria-hidden="true"></i>
@@ -9,22 +9,13 @@
     </button>
     <nav class="navbar" id="main-navigation" aria-label="Main navigation" data-nav-panel>
         <ul id="navigation-menu" class="navbar-menu">
-            <li class="nav-item"><a href="/">Overview</a></li>
-            <li class="nav-item"><a href="/main/architecture">Architecture</a></li>
-            <li class="nav-item">
-                <a href="/components">Components <i class="stitch stitch--caret" aria-hidden="true"></i></a>
-                <ul class="sub-nav">
-                    <li class="nav-item"><a href="/components/shuttle">Shuttle</a></li>
-                    <li class="nav-item"><a href="/components/stitch-icons">Stitch Icons</a></li>
-                    <li class="nav-item"><a href="/components/tables">Tables</a></li>
-                    <li class="nav-item"><a href="/components/forms">Forms</a></li>
-                    <li class="nav-item"><a href="/components#ui-utilities">UI Utilities</a></li>
-
-                </ul>
-            </li>
-            <li class="nav-item"><a href="/main/technical-requirements">Tech</a></li>
-            <li class="nav-item"><a href="https://level73.github.io/loom73/" target="_blank">Docs</a></li>
-            <li class="nav-item"><a href="https://github.com/level73/loom73" target="_blank">Github</a></li>
+            <?php if(isset($user) && $is_authenticated === true): ?>
+            <li><a href="/display">Display</a></li>
+            <li><a href="/rooms">Gestione Sale</a></li>
+            <li><a href="/notice">Avviso Generale</a></li>
+            <li><a href="/clocks">Orologi</a></li>
+            <li><a href="/gallery">Galleria</a></li>
+            <?php endif; ?>
         </ul>
     </nav>
     <?php if(isset($user) && $is_authenticated === true): ?>
@@ -37,8 +28,10 @@
     </div>
     <div id="settings-menu" class="popover-menu" popover="auto">
         <ul>
+            <?php if( $user->data[0]->role === 'admin'):  ?>
             <li class="menu-item"><a href="/user/list">All Users</a></li>
             <li class="menu-item"><a href="/user/create">Add a new User</a></li>
+            <?php endif; ?>
             <li class="menu-item"><a href="/user/profile">Edit your Profile</a></li>
 
             <?php if ($gauge_available ?? false): ?>
@@ -57,7 +50,3 @@
     </div>
     <?php endif; ?>
 </header>
-
-
-
-

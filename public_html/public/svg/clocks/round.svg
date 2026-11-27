@@ -1,0 +1,42 @@
+<svg version="1.1"
+	 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	 x="0px" y="0px" width="400px" height="400px" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" xml:space="preserve">
+
+	<g data-clock-dial="">
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="200" y1="0" x2="200" y2="57.1"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="200" y1="343.6" x2="200" y2="400"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="100" y1="26.8" x2="128.7" y2="76.3"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="271.9" y1="324.4" x2="300.5" y2="373.8"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="26.8" y1="100" x2="76.3" y2="128.7"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="324.4" y1="271.9" x2="373.8" y2="300.5"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="0" y1="200" x2="57.1" y2="200"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="343.6" y1="200" x2="400" y2="200"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="26.8" y1="300.5" x2="76.3" y2="271.9"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="324.4" y1="128.7" x2="373.8" y2="100.2"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="100.2" y1="373.8" x2="128.7" y2="324.4"/>
+		<line fill="none" stroke="#56004E" stroke-width="2" stroke-miterlimit="10" x1="271.9" y1="76.3" x2="300.5" y2="26.8"/>
+	</g>
+	<g data-clock-hour="">
+    <line
+			fill="none"
+			stroke="#C5960B"
+			stroke-width="3"
+			stroke-linecap="round"
+			x1="200" y1="200"
+			x2="200" y2="130"
+	/>
+</g>
+
+	<g data-clock-minute="">
+    <line
+			fill="none"
+			stroke="#C5960B"
+			stroke-width="3"
+			stroke-linecap="round"
+			x1="200" y1="200"
+			x2="200" y2="80"
+	/>
+</g>
+	<rect x="193" y="193" transform="rotate(45 200 200)" fill="#C5960B" width="14" height="14"/>
+	<!-- <circle fill="#313033" cx="200" cy="200" r="10"/> -->
+</svg>

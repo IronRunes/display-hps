@@ -148,6 +148,12 @@
         &.stitch--path::after {
             mask-image: url('../assets/icons/path.svg');
         }
+        &.stitch--double-arrow::after {
+            mask-image: url('../assets/icons/double-arrow.svg');
+        }
+        &.stitch--copy::after {
+            mask-image: url('../assets/icons/copy.svg');
+        }
     }
 
     @scope (.stitch) {

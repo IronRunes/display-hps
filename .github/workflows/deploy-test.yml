@@ -26,8 +26,11 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: pdo, pdo_mysql, fileinfo
+          extensions: pdo, pdo_mysql, fileinfo, curl, imagick, dom, libxml
           coverage: none
+
+      - name: Validate Composer configuration
+        run: composer validate --strict
 
       - name: Install Composer dependencies
         run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction

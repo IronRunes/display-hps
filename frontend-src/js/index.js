@@ -5,8 +5,11 @@
  *  wait for DOMContentLoaded, then run everything.
  */
 import { Loom73Forms } from './forms.js';
-import {Loom73Tables} from "./table.js";
+import { Loom73Tables } from "./table.js";
 import { Loom73UI } from './ui.js';
+import { Loom73Formatting } from './formatting.js';
+import { Loom73Gallery } from "./gallery.js";
+import { Loom73Display } from "./display.js";
 
 const Loom73 = {
 
@@ -17,6 +20,9 @@ const Loom73 = {
         Loom73Forms.init();
         Loom73Tables.init();
         Loom73UI.init();
+        Loom73Formatting.init();
+        Loom73Gallery.init();
+        Loom73Display.init();
     }
 };
 

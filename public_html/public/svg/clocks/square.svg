@@ -1,0 +1,32 @@
+<svg version="1.1"
+	 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	 x="0px" y="0px" width="400px" height="400px" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet"
+	 xml:space="preserve">
+
+	<g data-clock-dial="">
+        <rect fill="none" stroke-width="2" x="1" y="1"  stroke="#C5960B" width="398" height="398"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="200.5" y1="0.5" x2="200.5" y2="50.5"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="200.5" y1="350.5" x2="200.5" y2="398"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="84.35" y1="0.5" x2="116.119" y2="55.527"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="284.855" y1="347.788" x2="314.874" y2="398"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="0.50" y1="85.427" x2="52.701" y2="115.637"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="345.161" y1="284.487" x2="398" y2="315.997"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="0.50" y1="315.807" x2="52.705" y2="285.587"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="347.063" y1="115.637" x2="399.223" y2="85.524"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="84.729" y1="398" x2="115.938" y2="346.015"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="284.855" y1="53.434" x2="314.871" y2="1.449"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="0.5" y1="200.5" x2="50.5" y2="200.5"/>
+        <line fill="none" stroke="#C5960B" stroke-width="2" stroke-miterlimit="10" x1="350.5" y1="200.5" x2="398" y2="200.435"/>
+	</g>
+
+
+	<g data-clock-hour="">
+		<line fill="none" stroke="#56004E" stroke-width="3" stroke-miterlimit="10" x1="200" y1="200" x2="200" y2="130"/>
+    </g>
+    <g data-clock-minute="">
+    	<line  fill="none" stroke="#56004E" stroke-width="3" stroke-miterlimit="10" x1="200" y1="200" x2="200" y2="70"/>
+	</g>
+
+    <rect x="193" y="193" transform="rotate(45 200 200)" fill="#C5960B" width="14" height="14"/>
+
+</svg>
