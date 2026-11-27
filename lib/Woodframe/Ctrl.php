@@ -3,7 +3,7 @@
 namespace Loom73\Woodframe;
 
 use InvalidArgumentException;
-use JetBrains\PhpStorm\NoReturn;
+
 
 /** Beam */
 use Loom73\Beam\Model;
@@ -483,7 +483,7 @@ abstract class Ctrl
     |--------------------------------------------------------------------------
     */
 
-    #[NoReturn]
+    
     protected function evaluateResponse(
         QueryResult $result,
         ?int $id = null,
@@ -572,7 +572,7 @@ abstract class Ctrl
     |--------------------------------------------------------------------------
     */
 
-    #[NoReturn]
+    
     protected function redirect(string $url): void
     {
         $this->shouldRender = false;
@@ -591,28 +591,28 @@ abstract class Ctrl
         exit;
     }
 
-    #[NoReturn]
+    
     protected function redirectWithSuccess(string $url, array $message): void
     {
         Flash::success($message);
         $this->redirect($url);
     }
 
-    #[NoReturn]
+    
     protected function redirectWithWarning(string $url, array $message): void
     {
         Flash::warning($message);
         $this->redirect($url);
     }
 
-    #[NoReturn]
+    
     protected function redirectWithError(string $url, array $message): void
     {
         Flash::error($message);
         $this->redirect($url);
     }
 
-    #[NoReturn]
+    
     protected function redirectWithInfo(string $url, array $message): void
     {
         Flash::info($message);

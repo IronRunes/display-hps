@@ -1,0 +1,125 @@
+@layer theme {
+    :root {
+        /* Palette */
+        --hps-purple:    oklch(0.31246 0.14021 333.146); /* #56004E */
+        --hps-gold:      oklch(0.69853 0.14105 85.726);  /* #C5960B */
+        --hps-gold-dark: oklch(0.54933 0.11031 84.655);  /* #8F6B08 */
+        --hps-white:     oklch(1 0 0);                   /* #FFFFFF */
+        --hps-ivory:     oklch(0.98626 0.01019 81.795);  /* #FEFAF3 */
+        --hps-shadow:    oklch(0.311 0.005 301.211); /* #313033 */
+
+        /* Backgrounds and text */
+        --color-background: var(--hps-ivory);  /* #FEFAF3 */
+        --color-surface:    var(--hps-white);  /* #FFFFFF */
+        --color-text:       var(--hps-shadow); /* #313033 */
+
+        /* Primary actions */
+        --color-accent:    var(--hps-purple); /* #56004E */
+        --color-accent-hover: var(--hps-gold);
+
+
+        /* Borders */
+        --color-border:       oklch(0.87690 0.01510 70.870); /* #DDD5CC */
+        --color-border-brand: var(--hps-gold);               /* #C5960B */
+
+        /* Secondary actions and focus */
+        --color-action-secondary: var(--hps-gold-dark); /* #8F6B08 */
+        --color-focus:            var(--hps-purple);    /* #56004E */
+
+        /** Utility colors paired with explicit foreground colors for accessible contrast **/
+        --color-utility-danger:  oklch(0.486 0.188 30.089);     /** #B11608 **/
+        --color-utility-warning: oklch(0.636 0.101 49.627);     /** #FFB68E **/
+        --color-utility-success: oklch(0.475 0.143 146.455);    /** #007023 **/
+        --color-utility-info:    oklch(0.524 0.224 260.83);     /** #005CE8 **/
+        --color-on-accent: white;
+        --color-on-danger: white;
+        --color-on-warning: var(--color-text);
+        --color-on-info: white;
+        --color-on-secondary: white;
+        --color-on-success: white;
+        --color-on-surface: var(--color-text);
+
+
+        /* Spacing **/
+        --spacing: 1.5rem;
+        --padding: calc(var(--spacing) / 2);
+        --gap: var(--spacing);
+
+        /* locked Element Sizes **/
+        --header-height: 3rem;
+        --footer-height: 13.875rem;
+
+        /* Fonts */
+        --body-font-family: 'Source Sans 3', sans-serif;
+        --body-light-font-family: 'Source Sans 3 Light', sans-serif;
+        --heading-font-family: 'Lora', serif;
+        --subheading-font-family: 'Lora Italic', serif;
+        --monospace-font-family: 'IBM Plex Mono', monospace;
+
+        /** Fontsize Clamps For Responsive Type **/
+        --fontsize--2:  clamp(0.64rem, calc(0.7167rem + -0.099vw), 0.6944rem);
+        --fontsize--1:  clamp(0.8rem, calc(0.847rem + -0.0606vw), 0.8333rem);
+        --fontsize-0:   clamp(1rem, calc(1rem + 0vw), 1rem);
+        --fontsize-1:   clamp(1.2rem, calc(1.1795rem + 0.0909vw), 1.25rem);
+        --fontsize-2:   clamp(1.44rem, calc(1.3899rem + 0.2227vw), 1.5625rem);
+        --fontsize-3:   clamp(1.728rem, calc(1.6359rem + 0.4093vw), 1.9531rem);
+        --fontsize-4:   clamp(2.0736rem, calc(1.9231rem + 0.6687vw), 2.4414rem);
+        --fontsize-5:   clamp(2.4883rem, calc(2.2578rem + 1.0244vw), 3.0518rem);
+        --fontsize-6:   clamp(2.986rem, 2.647rem + 1.5068vw, 3.8147rem);
+
+        /* Box-shadow */
+        --box-shadow: rgba(17, 17, 26, 0.1) 0px 4px 16px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;;
+    }
+
+    /** Font Faces **/
+    @font-face {
+        font-family: 'Lora Regular Italic';
+        font-style: italic;
+        font-weight: 400;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("../assets/fonts/lora-latin-400-italic.woff2") format('woff2');
+    }
+    @font-face {
+        font-family: 'Lora Italic';
+        font-style: italic;
+        font-weight: 500;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("../assets/fonts/lora-latin-500-italic.woff2") format('woff2');
+    }
+    @font-face {
+        font-family: 'Lora';
+        font-style: normal;
+        font-weight: 600;
+        font-stretch: 100%;
+        font-display: swap;
+        src: url("../assets/fonts/lora-latin-600-normal.woff2") format('woff2');
+    }
+    @font-face {
+        font-family: 'Source Sans 3 Light';
+        font-style: normal;
+        font-weight: 300;
+        font-display: swap;
+        src: url("../assets/fonts/source-sans-3-latin-300-normal.woff2") format('woff2');
+    }
+    @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("../assets/fonts/source-sans-3-latin-500-normal.woff2") format('woff2');
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--heading-font-family);
+    }
+    h1, h2, p {
+        margin-block-end: var(--spacing);
+    }
+
+    p, span,  td, th, tr, ul, ol, li, dl, dt, dd {
+        font-family: var(--body-font-family);
+    }
+
+}

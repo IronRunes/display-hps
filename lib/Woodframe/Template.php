@@ -11,15 +11,19 @@ class Template
     protected $_controller;
     protected $_method;
 
-    /** array to exclude certain routes (like csv exports if there are any. Just add to the list) **/
-    private array $exclude = array(
-        'export'
-    );
+    /** These will be populated by the Config in the constructor*/
+    private array $viewOnly;
+    private array $standalone;
 
     public function __construct($controller, $method)
     {
         $this->_controller = $controller;
         $this->_method = $method;
+
+        $config = Config::get('template', []);
+
+        $this->viewOnly = $config['view_only'] ?? [];
+        $this->standalone = $config['standalone'] ?? [];
     }
 
     public function set($name, $value)
@@ -30,6 +34,10 @@ class Template
     /** Display Template **/
     public function render(): void
     {
+        /** Defining the type of view depending on the Config */
+        $viewOnly = $this->matchesRules($this->viewOnly);
+        $standalone = !$viewOnly && $this->matchesRules($this->standalone);
+
         extract($this->variables);
 
         if(!isset($title)):
@@ -38,20 +46,9 @@ class Template
 
 
         /** Check existence of the View file */
-        $viewsDirectory = ROOT_DIR
-            . DIRECTORY_SEPARATOR
-            . 'application'
-            . DIRECTORY_SEPARATOR
-            . 'views';
-
+        $viewsDirectory = ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views';
         $dirname = strtolower($this->_controller);
-
-        $viewPath = $viewsDirectory
-            . DIRECTORY_SEPARATOR
-            . $dirname
-            . DIRECTORY_SEPARATOR
-            . $this->_method
-            . '.php';
+        $viewPath = $viewsDirectory . DIRECTORY_SEPARATOR . $dirname . DIRECTORY_SEPARATOR . $this->_method . '.php';
 
         if (!file_exists($viewPath)):
             http_response_code(500);
@@ -72,43 +69,61 @@ class Template
         endif;
 
         // Check for excluded routes
-        if( !in_array(  $this->_method, $this->exclude  ) &&
-            $this->_controller != 'ajax'  &&
-            $this->_controller != 'api' &&
-            $this->_method != 'download' &&
-            $this->_method != 'access' &&
-            $this->_method != 'save'
-        ):
-            /* Include Base Head @ view/head.php */
-            include (ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'head.php');
-
-            /** Include Header **/
-            if (file_exists(ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . $dirname . DIRECTORY_SEPARATOR . 'header.php')) {
-                include (ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . $dirname . DIRECTORY_SEPARATOR . 'header.php');
-            } else {
-                include (ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'header.php');
-            }
-            /** check for sub-menus **/
-            if( file_exists(ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . $dirname . DIRECTORY_SEPARATOR . 'sub-menu.php' )){
-                include(ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . $dirname . DIRECTORY_SEPARATOR . 'sub-menu.php' );
-            }
-
-            /** If we have any errors, this is where we print them without breaking the whole thing ***/
-            if( isset($errors) && $errors instanceof Errata ):
-                include(ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . '_partials' . DIRECTORY_SEPARATOR . 'errors.php');
-            endif;
-
-            /** Include desired center template **/
+        if ($viewOnly):
             include $viewPath;
+            return;
+        endif;
 
-            /** Include footer **/
-            if (file_exists(ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . $dirname . DIRECTORY_SEPARATOR . 'footer.php')):
-                include (ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . $dirname . DIRECTORY_SEPARATOR . 'footer.php');
-            else:
-                include (ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'footer.php');
+        /** Documento HTML: apertura **/
+        include $viewsDirectory . DIRECTORY_SEPARATOR . 'head.php';
+
+        if (!$standalone):
+            /** Header **/
+            $headerPath = $viewsDirectory
+                . DIRECTORY_SEPARATOR . $dirname
+                . DIRECTORY_SEPARATOR . 'header.php';
+
+            if (!is_file($headerPath)):
+                $headerPath = $viewsDirectory
+                    . DIRECTORY_SEPARATOR . 'header.php';
             endif;
 
-            /** Include Gauge */
+            include $headerPath;
+
+            /** Sottomenu **/
+            $submenuPath = $viewsDirectory
+                . DIRECTORY_SEPARATOR . $dirname
+                . DIRECTORY_SEPARATOR . 'sub-menu.php';
+
+            if (is_file($submenuPath)):
+                include $submenuPath;
+            endif;
+
+            /** Errori del modulo **/
+            if (isset($errors) && $errors instanceof Errata):
+                include $viewsDirectory
+                    . DIRECTORY_SEPARATOR . '_partials'
+                    . DIRECTORY_SEPARATOR . 'errors.php';
+            endif;
+        endif;
+
+        /** Contenuto della pagina **/
+        include $viewPath;
+
+        if (!$standalone):
+            /** Footer **/
+            $footerPath = $viewsDirectory
+                . DIRECTORY_SEPARATOR . $dirname
+                . DIRECTORY_SEPARATOR . 'footer.php';
+
+            if (!is_file($footerPath)):
+                $footerPath = $viewsDirectory
+                    . DIRECTORY_SEPARATOR . 'footer.php';
+            endif;
+
+            include $footerPath;
+
+            /** Gauge **/
             if (($gauge_render ?? false) === true):
                 $gauge = Collector::snapshot();
 
@@ -117,22 +132,32 @@ class Template
                         ? PostCollector::take()
                         : null;
 
-                    include ROOT_DIR
-                        . DIRECTORY_SEPARATOR . 'application'
-                        . DIRECTORY_SEPARATOR . 'views'
+                    include $viewsDirectory
                         . DIRECTORY_SEPARATOR . '_partials'
                         . DIRECTORY_SEPARATOR . 'gauge.php';
                 endif;
             endif;
-
-            /** Include Base Foot @ view/foot.php */
-            include (ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'foot.php');
-
-        else:
-            /** requested file should not include header and footer, might be different mime or AJAX content **/
-            if(file_exists(ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . $dirname . DIRECTORY_SEPARATOR . $this->_method . '.php')):
-                include (ROOT_DIR . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . $dirname . DIRECTORY_SEPARATOR . $this->_method . '.php');
-            endif;
         endif;
+
+        /** Documento HTML: chiusura **/
+        include $viewsDirectory . DIRECTORY_SEPARATOR . 'foot.php';
+    }
+
+    /** Figure out what kind of view we want */
+    private function matchesRules(array $rules): bool
+    {
+        $controller = strtolower($this->_controller);
+        $method = strtolower($this->_method);
+        $route = $controller . '/' . $method;
+
+        if (in_array($controller, $rules['controllers'] ?? [], true)):
+            return true;
+        endif;
+
+        if (in_array($method, $rules['methods'] ?? [], true)):
+            return true;
+        endif;
+
+        return in_array($route, $rules['routes'] ?? [], true);
     }
 }

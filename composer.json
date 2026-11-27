@@ -10,11 +10,14 @@
     "phpmailer/phpmailer": "^7.1.1",
     "ext-pdo": "*",
     "ext-pdo_mysql": "*",
-    "ext-fileinfo": "*"
+    "ext-fileinfo": "*",
+    "ext-curl": "*",
+    "ext-imagick": "Optional alternative to GD for advanced image processing.",
+    "ext-dom": "*",
+    "ext-libxml": "*"
   },
   "suggest": {
     "ext-readline": "Required only for interactive CLI commands.",
-    "ext-gd": "Useful for future image resize/crop support.",
-    "ext-imagick": "Optional alternative to GD for advanced image processing."
+    "ext-gd": "Useful for future image resize/crop support."
   }
 }
