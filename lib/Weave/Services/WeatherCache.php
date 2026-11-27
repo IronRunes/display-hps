@@ -182,6 +182,13 @@ class WeatherCache
                 );
             endif;
 
+            // Consente la lettura anche al gruppo dell’applicazione.
+            if (!@chmod($temporary, 0640)):
+                throw new RuntimeException(
+                    'Impossibile impostare i permessi della cache meteo.'
+                );
+            endif;
+
             if (!@rename($temporary, $this->file)):
                 throw new RuntimeException(
                     'Impossibile sostituire la cache meteo.'
@@ -195,6 +202,8 @@ class WeatherCache
                 message: 'Aggiornamento del file di cache non riuscito.',
                 context: [
                     'operation' => 'write',
+                    'exception_type' => get_class($exception),
+                    'detail' => $exception->getMessage(),
                 ]
             );
 
