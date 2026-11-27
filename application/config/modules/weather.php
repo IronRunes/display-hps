@@ -5,5 +5,5 @@ return [
     'language' => 'it',
     'days' => 3,
     'cache_directory' => ROOT_DIR . '/storage/cache/weather',
-    'cache_ttl' => 4 * 60 * 60,
+    'cache_ttl' => 13800,
 ];
