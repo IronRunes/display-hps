@@ -12,7 +12,7 @@
     "ext-pdo_mysql": "*",
     "ext-fileinfo": "*",
     "ext-curl": "*",
-    "ext-imagick": "Optional alternative to GD for advanced image processing.",
+    "ext-imagick": "*",
     "ext-dom": "*",
     "ext-libxml": "*"
   },
