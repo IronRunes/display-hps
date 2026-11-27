@@ -62,7 +62,7 @@ final class Loom73Migrate
                 }
                 catch (PDOException $e) {
                     echo $cli->cout_color("ERROR", 'red') . PHP_EOL .'[' . $e->getFile() . ': ' . $e->getLine() . '] '. $e->getMessage() . PHP_EOL;
-                    exit;
+                    exit(1);
                 }
             endforeach;
         else:
