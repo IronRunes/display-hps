@@ -40,7 +40,7 @@ $escape = static function (mixed $value): string {
                             >
                             <small class="gallery-layout-help">
                                 <span class="stitch stitch--info"></span>
-                                Peso massimo: XXX Mb - Formati permessi: JPG, PNG, WebP. La gallery prevede l'uso di immagini in formato A4 (210x297). Queste possono essere orientate verticalmente o orizzontalmente.
+                                Peso massimo: 10 Mb - Formati permessi: JPG, PNG, WebP. La gallery prevede l'uso di immagini in formato A4 (210x297). Queste possono essere orientate verticalmente o orizzontalmente.
                             </small>
                         </div>
                     </div>
