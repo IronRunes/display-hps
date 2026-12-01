@@ -16,6 +16,12 @@ class MainCtrl extends Ctrl
        $this->set('meta_description', "Display manager for Hotel Ponte Sisto");
     }
 
+    public function help(): void
+    {
+        $this->set('title', "Guida");
+        $this->set('meta_description', "Guida all'uso del CMS");
+    }
+
 
 
 }

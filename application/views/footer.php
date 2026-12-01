@@ -21,7 +21,7 @@
         <div>
             <h3>Risorse</h3>
             <ul>
-                <li><a href="https://level73.github.io/loom73/deployment/" target="_blank" class="footer-nav-item">Getting started</a></li>
+                <li><a href="/main/help" target="_blank" class="footer-nav-item">Guida all'Uso</a></li>
             </ul>
         </div>
     </div>

@@ -7,6 +7,7 @@
             </p>
             <hr>
             <a class="button" href="/user/login">Login <span class="stitch stitch--arrow"></span></a>
+            <a class="button" href="/main/help">Guida <span class="stitch stitch--question"></span></a>
 
         </div>
         <div class="center-block">
