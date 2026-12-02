@@ -1,12 +1,12 @@
 @layer theme {
     :root {
         /* Palette */
-        --hps-purple:    oklch(0.31246 0.14021 333.146); /* #56004E */
-        --hps-gold:      oklch(0.69853 0.14105 85.726);  /* #C5960B */
-        --hps-gold-dark: oklch(0.54933 0.11031 84.655);  /* #8F6B08 */
-        --hps-white:     oklch(1 0 0);                   /* #FFFFFF */
-        --hps-ivory:     oklch(0.98626 0.01019 81.795);  /* #FEFAF3 */
-        --hps-shadow:    oklch(0.311 0.005 301.211); /* #313033 */
+        --hps-purple:    #56004E; /* oklch(0.31246 0.14021 333.146);   */
+        --hps-gold:      #C5960B; /* oklch(0.69853 0.14105 85.726);    */
+        --hps-gold-dark: #8F6B08; /* oklch(0.54933 0.11031 84.655);    */
+        --hps-white:     #FFFFFF; /* oklch(1 0 0);                     */
+        --hps-ivory:     #FEFAF3; /* oklch(0.98626 0.01019 81.795);    */
+        --hps-shadow:    #313033; /* oklch(0.311 0.005 301.211); /*    */
 
         /* Backgrounds and text */
         --color-background: var(--hps-ivory);  /* #FEFAF3 */
@@ -14,13 +14,13 @@
         --color-text:       var(--hps-shadow); /* #313033 */
 
         /* Primary actions */
-        --color-accent:    var(--hps-purple); /* #56004E */
+        --color-accent:       var(--hps-purple); /* #56004E */
         --color-accent-hover: var(--hps-gold);
 
 
         /* Borders */
-        --color-border:       oklch(0.87690 0.01510 70.870); /* #DDD5CC */
-        --color-border-brand: var(--hps-gold);               /* #C5960B */
+        --color-border:       #DDD5CC;         /* oklch(0.87690 0.01510 70.870); */
+        --color-border-brand: var(--hps-gold); /* #C5960B */
 
         /* Secondary actions and focus */
         --color-action-secondary: var(--hps-gold-dark); /* #8F6B08 */

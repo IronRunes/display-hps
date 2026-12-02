@@ -644,8 +644,8 @@
         padding: 0;
         overflow: hidden;
 
-        color: oklch(0.312 0.14 333.146); /* #56004E */
-        background: oklch(0.986 0.01 81.795); /* #FEFAF3 */
+        color:  #56004E;
+        background: #FEFAF3; /* oklch(0.986 0.01 81.795) */
     }
 
     .clocks-display,
