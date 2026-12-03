@@ -20,9 +20,14 @@
                 // Matches "Chrome/114.0.5735.196" which corresponds to the Android System WebView version
                 const match = ua.match(/Chrome\/([\d.]+)/);
                 const webviewVersion = match ? match[1] : "Unknown";
-
+                const sizes = {
+                    width: window.innerWidth,
+                    height: window.innerHeight,
+                    dpr: window.devicePixelRatio
+                };
                 document.getElementById("wv-debug").innerText =
-                    `WebView Version: ${webviewVersion}\nFull UA: ${ua}`;
+                    `WebView Version: ${webviewVersion}\nFull UA: ${ua}\n` +
+                    `Sizes - \ninnerWidth: ${sizes.width}\ninnerHeight: ${sizes.height}\n dpr: ${sizes.dpr}`;
             </script>
             <!-- EOF WebView Checker -->
 

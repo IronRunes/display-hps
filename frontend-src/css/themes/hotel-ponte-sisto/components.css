@@ -143,7 +143,7 @@
 
     .gallery-player {
         /* Dimensionamento iniziale per volantini A4 portrait */
-        --deck-card-width: min(60vw, 58cqh);
+        --deck-card-width: min(60vw, 58vh);
         --deck-card-ratio: 210 / 297;
 
         /* Primo piano */
@@ -186,7 +186,7 @@
     }
 
     .gallery-player[data-layout="landscape"] {
-        --deck-card-width: min(70cqw, 110cqh);
+        --deck-card-width: min(70vw, 110vh);
         --deck-card-ratio: 297 / 210;
     }
 
@@ -290,10 +290,10 @@
         --weather-overlay-bottom: 0.95;
 
 
-        --weather-padding: 3.5cqmin;
-        --weather-section-gap: 4cqmin;
-        --weather-icon-size: 6cqmin;
-        --weather-current-size: 14cqmin;
+        --weather-padding: 3.5vmin;
+        --weather-section-gap: 4vmin;
+        --weather-icon-size: 6vmin;
+        --weather-current-size: 14vmin;
 
         box-sizing: border-box;
         position: relative;
@@ -308,8 +308,8 @@
         padding: 0;
 
         overflow: hidden;
-        color: oklch(0.986 0.01 81.795); /* #FEFAF3 */
-        background-color: oklch(0.197 0.018 312.72); /* #18131B */
+        color: var(--hps-ivory); /* #FEFAF3 */
+        background-color: #18131B; /* #18131B */
     }
 
     /* Sfondo fotografico */
@@ -363,7 +363,7 @@
         padding: var(--weather-padding);
         text-align: center;
 
-        font-size: 2.5cqmin;
+        font-size: 2.5vmin;
         line-height: 1.2;
         font-variant-numeric: tabular-nums;
         text-shadow: 0 1px 4px rgb(0 0 0 / 35%);
@@ -392,11 +392,11 @@
         display: grid;
         justify-items: center;
         align-content: center;
-        gap: 1cqmin;
+        gap: 1vmin;
     }
 
     .weather-current__date {
-        font-size: 3.5cqmin;
+        font-size: 3.5vmin;
         font-weight: 600;
         text-transform: uppercase;
     }
@@ -411,7 +411,7 @@
         flex-wrap: wrap;
         justify-content: center;
         column-gap: 0.4em;
-        font-size: 2.4cqmin;
+        font-size: 2.4vmin;
     }
 
     .weather-current__icon {
@@ -423,14 +423,14 @@
     .weather-hours__list {
         display: grid;
         grid-template-columns: repeat(8, minmax(0, 1fr));
-        gap: 1cqmin;
+        gap: 1vmin;
     }
 
     .weather-hour {
         display: grid;
         justify-items: center;
         align-content: start;
-        gap: 0.8cqmin;
+        gap: 0.8vmin;
         min-width: 0;
     }
 
@@ -445,11 +445,11 @@
 
     .weather-hour__rain {
         min-height: 1.2em;
-        font-size: 1.4cqmin;
+        font-size: 1.4vmin;
     }
 
     .weather-hour__temperature {
-        font-size: 2.7cqmin;
+        font-size: 2.7vmin;
     }
 
     /* Domani e dopodomani */
@@ -464,60 +464,60 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
-        gap: 2cqmin;
+        gap: 2vmin;
         min-width: 0;
-        padding-inline: 2cqmin;
+        padding-inline: 2vmin;
     }
 
     .weather-day + .weather-day {
-        border-left: 1px solid oklch(0.699 0.141 85.726); /* #C5960B */
+        border-left: 1px solid var(--hps-gold); /* #C5960B */
     }
 
     .weather-day__summary {
         display: grid;
         justify-items: center;
-        gap: 1cqmin;
+        gap: 1vmin;
     }
 
     .weather-day__summary h2 {
-        font-size: 2.3cqmin;
+        font-size: 2.3vmin;
         font-weight: 600;
         text-transform: uppercase;
     }
 
     .weather-day__temperature {
-        font-size: 6cqmin;
+        font-size: 6vmin;
         line-height: 1;
     }
 
     .weather-day__range {
-        font-size: 1.9cqmin;
+        font-size: 1.9vmin;
     }
 
     .weather-day__icon {
-        width: 4.5cqmin;
-        height: 4.5cqmin;
+        width: 4.5vmin;
+        height: 4.5vmin;
     }
 
     .weather-day__slots {
         display: grid;
-        gap: 1.6cqmin;
+        gap: 1.6vmin;
     }
 
     .weather-slot {
         display: grid;
-        grid-template-columns: auto 3.5cqmin auto;
+        grid-template-columns: auto 3.5vmin auto;
         align-items: center;
         justify-content: center;
-        gap: 1cqmin;
+        gap: 1vmin;
 
-        font-size: 2.4cqmin;
+        font-size: 2.4vmin;
         white-space: nowrap;
     }
 
     .weather-slot img {
-        width: 3.5cqmin;
-        height: 3.5cqmin;
+        width: 3.5vmin;
+        height: 3.5vmin;
     }
 
     /* Messaggio in assenza di cache */
@@ -531,47 +531,47 @@
     }
 
     /* Vertical */
-    @container (max-aspect-ratio: 4 / 5) {
+    @media (max-aspect-ratio: 4 / 5) {
         .weather-display__content {
             grid-template-rows: auto auto minmax(0, 1fr);
-            gap: 5cqmin;
-            padding: 5cqmin;
-            font-size: 3.5cqmin;
+            gap: 5vmin;
+            padding: 5vmin;
+            font-size: 3.5vmin;
         }
 
         .weather-current__date {
-            font-size: 4.5cqmin;
+            font-size: 4.5vmin;
         }
 
         .weather-current__temperature {
-            font-size: 20cqmin;
+            font-size: 20vmin;
         }
 
         .weather-current__range {
-            font-size: 3.5cqmin;
+            font-size: 3.5vmin;
         }
 
         .weather-current__icon {
-            width: 9cqmin;
-            height: 9cqmin;
+            width: 9vmin;
+            height: 9vmin;
         }
 
         .weather-hours__list {
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            row-gap: 3cqmin;
+            row-gap: 3vmin;
         }
 
         .weather-hour__icon {
-            width: 8cqmin;
-            height: 8cqmin;
+            width: 8vmin;
+            height: 8vmin;
         }
 
         .weather-hour__rain {
-            font-size: 2.3cqmin;
+            font-size: 2.3vmin;
         }
 
         .weather-hour__temperature {
-            font-size: 3.7cqmin;
+            font-size: 3.7vmin;
         }
 
         .weather-days {
@@ -579,39 +579,39 @@
         }
 
         .weather-day {
-            padding: 3cqmin 0;
+            padding: 3vmin 0;
         }
 
         .weather-day + .weather-day {
             border-left: 0;
-            border-top: 1px solid oklch(0.699 0.141 85.726); /* #C5960B */
+            border-top: 1px solid var(--hps-gold); /* #C5960B */
         }
 
         .weather-day__summary h2 {
-            font-size: 3.5cqmin;
+            font-size: 3.5vmin;
         }
 
         .weather-day__temperature {
-            font-size: 9cqmin;
+            font-size: 9vmin;
         }
 
         .weather-day__range {
-            font-size: 2.7cqmin;
+            font-size: 2.7vmin;
         }
 
         .weather-day__icon {
-            width: 7cqmin;
-            height: 7cqmin;
+            width: 7vmin;
+            height: 7vmin;
         }
 
         .weather-slot {
-            grid-template-columns: auto 5cqmin auto;
-            font-size: 3.5cqmin;
+            grid-template-columns: auto 5vmin auto;
+            font-size: 3.5vmin;
         }
 
         .weather-slot img {
-            width: 5cqmin;
-            height: 5cqmin;
+            width: 5vmin;
+            height: 5vmin;
         }
     }
 
@@ -627,11 +627,11 @@
 
     .clocks-display {
         --clock-rows: 1;
-        --clock-padding: 4cqmin;
-        --clock-column-gap: 4cqmin;
-        --clock-row-gap: 5cqmin;
-        --clock-label-gap: 2cqmin;
-        --clock-label-size: 3.5cqmin;
+        --clock-padding: 4vmin;
+        --clock-column-gap: 4vmin;
+        --clock-row-gap: 5vmin;
+        --clock-label-gap: 2vmin;
+        --clock-label-size: 3.5vmin;
 
         container-type: size;
 
@@ -755,14 +755,14 @@
     }
 
     article[data-clock-skin="square"] h2 {
-        font-size: 2.5cqmin;
+        font-size: 2.5vmin;
         color: var(--hps-gold);
         font-family: var(--body-font-family);
         text-transform: uppercase;
     }
 
     article[data-clock-skin="round"] h2 {
-        font-size: 2.5cqmin;
+        font-size: 2.5vmin;
         color: var(--hps-purple);
         font-family: var(--body-font-family);
         text-transform: uppercase;
@@ -778,8 +778,7 @@
         article {
             padding: 1.5rem;
             border: 1px solid var(--hps-gold);
-            margin-block: 3lh;
-            background-color: #ff5a00;
+            margin-block: 3rem;
             header {
                 position: relative;
                 text-align: center;
@@ -788,7 +787,7 @@
                 h1 {
                     display: inline-block;
                     position: absolute;
-                    margin-block-start: -1lh;
+                    margin-block-start: -3rem;
                     background-color: var(--color-background);
                     padding-inline: 1rem;
                     color: var(--hps-purple);
@@ -823,6 +822,5 @@
                 }
             }
         }
-
     }
 }

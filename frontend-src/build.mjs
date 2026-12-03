@@ -33,7 +33,7 @@ const projectManifestPath = path.join(projectRoot, 'package.json');
 
 /** Target Browsers **/
 const browserTargets = [
-    'chrome 122',
+    'chrome 101',
     'edge 122',
     'firefox 146',
     'safari 18',

@@ -71,11 +71,7 @@
         --box-shadow: rgba(17, 17, 26, 0.1) 0px 4px 16px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;;
     }
 
-    /** Workaround to force rendering of colors on HikVsion panels **/
-    html, body {
-      filter: contrast(1.001) saturate(1.01);
-      -webkit-filter: contrast(1.001) saturate(1.01);
-    }
+
     /** Font Faces **/
     @font-face {
         font-family: 'Lora Regular Italic';
