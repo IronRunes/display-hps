@@ -779,6 +779,7 @@
             padding: 1.5rem;
             border: 1px solid var(--hps-gold);
             margin-block: 3lh;
+            background-color: #ff5a00;
             header {
                 position: relative;
                 text-align: center;
