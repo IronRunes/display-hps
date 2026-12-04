@@ -30,6 +30,32 @@
                     `Sizes - \ninnerWidth: ${sizes.width}\ninnerHeight: ${sizes.height}\n dpr: ${sizes.dpr}`;
             </script>
             <!-- EOF WebView Checker -->
+        <div class="color-test">
+
+            <div style="
+                        width: 200px; height:200px;
+                        padding: 1rem;
+                        background-color: var(--hps-ivory-2);
+                        border: 1px solid var(--hps-gold);
+                        border-radius: 10px;
+                        color: var(--hps-purple);
+                        display: inline-block;
+            ">
+                hps-ivory-2
+            </div>
+
+            <div style="
+                        width: 200px; height:200px;
+                        padding: 1rem;
+                        background-color: var(--hps-ivory-3);
+                        border: 1px solid var(--hps-gold);
+                        border-radius: 10px;
+                        color: var(--hps-purple);
+                        display: inline-block;
+            ">
+                hps-ivory-3
+            </div>
+        </div>
 
 
 

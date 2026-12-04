@@ -15,7 +15,7 @@ class ClocksCtrl extends Ctrl
     {
         parent::__construct($model, $controller, $method);
 
-        $this->requireEditor();
+        $this->requireAdmin();
 
         if (!$this->_model instanceof Clocks) {
             throw new RuntimeException('Modello Clocks non disponibile.');

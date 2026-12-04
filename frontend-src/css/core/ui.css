@@ -150,7 +150,7 @@
 
 
     /** Data Tables **/
-    @scope ([data-table]) {
+    :where([data-table]) {
         th[aria-sort] button {
             appearance: none;
             border: 0;
@@ -199,8 +199,8 @@
             margin-block-end: 0;
         }
     }
-    @scope (div.table-pagination){
-        :scope { text-align: center; }
+    div.table-pagination {
+        text-align: center;
         button {
             padding-block: calc(var(--padding) / 2);
             padding-inline: calc(var(--padding) / 2);
@@ -213,8 +213,8 @@
     }
 
     /** Forms **/
-    @scope (form:not(.menu-form-action)) {
-        :scope {
+    form:not(.menu-form-action) {
+
             &.small {
                 max-width: max(40%, 20rem);
             }
@@ -291,23 +291,23 @@
             input + .icon {
                 margin-block: calc(var(--padding) / 4);
             }
-        }
+
     }
 
-    @scope (form.hps-form:not(.menu-form-action)) {
-        :scope {
+    form.hps-form:not(.menu-form-action) {
+
             .form-content {
                 grid-template-columns: 1fr;
                 .form-group {
                     grid-column: 1;
                 }
             }
-        }
+
     }
 
     /** Dialogs **/
-    @scope(dialog){
-        :scope {
+    dialog {
+
             margin: auto;
             padding: var(--padding);
             text-transform: initial;
@@ -328,7 +328,7 @@
                 display: flex;
                 justify-self: end;
             }
-        }
+
     }
 
     /** Gauge **/

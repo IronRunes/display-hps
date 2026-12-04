@@ -8,8 +8,15 @@
         --hps-ivory:     #FEFAF3; /* oklch(0.98626 0.01019 81.795);    */
         --hps-shadow:    #313033; /* oklch(0.311 0.005 301.211); /*    */
 
+        /** TESTING NEW COLOR FOR BACKGROUND **/
+        /*
+        /** parchment alternative: #EFE0C5; **/
+        --hps-ivory-2:    #F5EBD8;
+        --hps-ivory-3:    #EFE0C5;
+        --color-background: var(--hps-ivory);
+
         /* Backgrounds and text */
-        --color-background: #FEFAF3; /* var(--hps-ivory);  /* #FEFAF3 */
+
         --color-surface:    #FFFFFF; /* var(--hps-white);  /* #FFFFFF */
         --color-text:       #313033; /* var(--hps-shadow); /* #313033 */
 

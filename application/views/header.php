@@ -10,11 +10,15 @@
     <nav class="navbar" id="main-navigation" aria-label="Main navigation" data-nav-panel>
         <ul id="navigation-menu" class="navbar-menu">
             <?php if(isset($user) && $is_authenticated === true): ?>
+            <?php if($user->data[0]->role==='editor'): ?>
+                <li><a href="/rooms">Gestione Sale</a></li>
+            <?php else: ?>
             <li><a href="/display">Display</a></li>
             <li><a href="/rooms">Gestione Sale</a></li>
             <li><a href="/notice">Avviso Generale</a></li>
             <li><a href="/clocks">Orologi</a></li>
             <li><a href="/gallery">Galleria</a></li>
+            <?php endif; ?>
             <?php endif; ?>
         </ul>
     </nav>

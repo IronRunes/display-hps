@@ -14,7 +14,7 @@ class NoticeCtrl extends Ctrl
     {
         parent::__construct($model, $controller, $method);
 
-        $this->requireEditor();
+        $this->requireAdmin();
 
         if (!$this->_model instanceof Notice):
             throw new RuntimeException('Modello Notice non disponibile.');

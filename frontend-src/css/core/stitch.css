@@ -17,9 +17,7 @@
         background-color: transparent;
 
 
-        mask-repeat: no-repeat;
-        mask-position: center;
-        mask-size: contain;
+
 
         /** Set up the actual icons now **/
         &::after{
@@ -27,6 +25,8 @@
             height: inherit;
             display: inline-block;
             content: " ";
+            mask-repeat: no-repeat;
+            mask-position: center;
             mask-size: contain;
             background-color: var(--stitch-color);
             transform-origin: center;
@@ -156,7 +156,7 @@
         }
     }
 
-    @scope (.stitch) {
+    .stitch {
         :scope.x1\.5 { --stitch-scale: 1.5; }
         :scope.x2    { --stitch-scale: 2; }
         :scope.x3    { --stitch-scale: 3; }

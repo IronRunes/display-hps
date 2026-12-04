@@ -17,7 +17,7 @@ class GalleryCtrl extends Ctrl
     {
         parent::__construct($model, $controller, $method);
 
-        $this->requireEditor();
+        $this->requireAdmin();
 
         if (!$this->_model instanceof Gallery):
             throw new RuntimeException(
