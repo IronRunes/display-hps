@@ -169,6 +169,7 @@
                     <li>il messaggio visualizzato.</li>
                 </ol>
                 <p>Se possibile, allegare una schermata senza includere password o collegamenti di recupero.</p>
+                <p>&Egrave; possibile verificare le impostazioni del pannello montando una webview che punti alla URL <a href="/display/debug" target="_blank">/display/debug</a>.</p>
             </div>
         </article>
     </section>
