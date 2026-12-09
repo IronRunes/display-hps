@@ -39,7 +39,7 @@ endif;
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="/css/main.min.css">
     <!-- Theme Stylesheet -->
-    <link rel="stylesheet" href="/css/<?php echo htmlspecialchars($themeFile,ENT_QUOTES, 'UTF-8'); ?>">
+    <link rel="stylesheet" href="/css/<?php echo htmlspecialchars($themeFile,ENT_QUOTES, 'UTF-8'); ?>?v=20261209">
 </head>
 
 <body class="<?php echo $bodyClass; ?>">
