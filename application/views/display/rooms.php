@@ -30,10 +30,12 @@
                 </header>
 
                 <div class="room-display__event">
-                    <h2
-                        class="room-display__title"
-                        data-room-title
-                    ></h2>
+                    <div class="room-display__title-box">
+                        <h2
+                                class="room-display__title"
+                                data-room-title
+                        ></h2>
+                    </div>
 
                     <p
                         class="room-display__schedule"

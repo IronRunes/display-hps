@@ -632,6 +632,7 @@
         --clock-row-gap: 5vmin;
         --clock-label-gap: 2vmin;
         --clock-label-size: 3.5vmin;
+        --clock-dial-scale: 0.7;
 
         container-type: size;
 
@@ -645,7 +646,7 @@
         overflow: hidden;
 
         color:  #56004E;
-        background: #FEFAF3; /* oklch(0.986 0.01 81.795) */
+        background: var(--color-background); /* oklch(0.986 0.01 81.795) */
     }
 
     .clocks-display,
@@ -712,6 +713,8 @@
         aspect-ratio: 1;
         min-height: 0;
         max-height: 100%;
+        transform: scale(var(--clock-dial-scale));
+        transform-origin: center;
     }
 
     .display-clock__dial > svg {
@@ -768,22 +771,89 @@
         text-transform: uppercase;
     }
 
+    /** Rooms **/
+
 
     .room-display [hidden],
     .rooms-display [hidden] {
         display: none;
     }
+
+    main.rooms-display {
+        --room-title-min: 20px;
+        --room-title-max: 64px;
+        --room-title-line-height: 1.15;
+        --room-card-gap: 24px;
+        --room-event-gap: 8px;
+
+        box-sizing: border-box;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+
+        height: 100vh;
+        min-height: 0;
+        min-block-size: 0;
+
+        margin: 0;
+        padding: 32px 16px 16px;
+    }
+    main.rooms-display > section {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+
+        align-self: stretch;
+        min-width: 0;
+        min-height: 0;
+
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .rooms-display > section > .rooms-display__list {
+        display: grid;
+        align-self: stretch;
+        height: auto;
+        min-height: 0;
+        gap: 3rem;
+    }
+
+    .rooms-display__list > article {
+        box-sizing: border-box;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+        position: relative;
+
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        padding: 32px 16px 12px;
+
+        border: 1px solid var(--hps-gold);
+    }
+    .rooms-display article .room-display__event {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: var(--room-event-gap);
+
+        height: auto;
+        min-height: 0;
+    }
+
     .rooms-display,
     .room-display {
         article {
-            padding: 1.5rem;
-            border: 1px solid var(--hps-gold);
-            margin-block: 3rem;
+
             header {
                 position: relative;
                 text-align: center;
                 display: flex;
                 justify-content: center;
+                align-items: center;
+
                 h1 {
                     display: inline-block;
                     position: absolute;
@@ -793,25 +863,16 @@
                     color: var(--hps-purple);
                     font-family: var(--subheading-font-family);
                     text-transform: uppercase;
-                    font-weight: 500;
+                    font-weight: 600;
                     letter-spacing: -0.01rem;
-                    font-size: var(--fontsize-4);
+                    font-size: 48px;
                 }
             }
             h2 {
                 text-align: center;
-                font-size: var(--fontsize-6);
-                text-wrap: pretty;
+                text-wrap: wrap;
             }
 
-            .room-display__event
-            {
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                align-items: center;
-                text-align: center;
-            }
 
             .room-display__schedule{
                 font-size: var(--fontsize-2);
@@ -822,5 +883,65 @@
                 }
             }
         }
+    }
+
+    /* Nome sala posizionato sul bordo, fuori dal flusso. */
+    .rooms-display article > header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    .rooms-display article > header h1 {
+        position: static;
+        margin: 0;
+        transform: translateY(-50%);
+    }
+
+    /* L’evento occupa tutta l’altezza interna dell’articolo. */
+    .rooms-display article .room-display__event {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        min-height: 0;
+        height: 100%;
+        gap: var(--room-event-gap);
+    }
+
+    /* Al titolo va lo spazio non occupato dagli altri campi. */
+    .rooms-display .room-display__title-box {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 0;
+        padding: 0;
+
+        display: flex;
+        align-items: center;
+    }
+
+    .rooms-display .room-display__title-box > h2 {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+
+        line-height: var(--room-title-line-height);
+        text-align: center;
+        overflow-wrap: anywhere;
+        text-wrap: wrap;
+        flex-shrink: 0;
+        font-weight: 500;
+    }
+
+    /* Data, orari e descrizione conservano la propria altezza. */
+    .rooms-display article .room-display__schedule,
+    .rooms-display article .room-display__description {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        font-size: 24px;
     }
 }

@@ -52,6 +52,9 @@
         --padding: calc(var(--spacing) / 2);
         --gap: 1.5rem; /* var(--spacing); */
 
+        /** Spacing of Rooms in display **/
+        --room-spacing: calc(var(--spacing) * 2);
+
         /* locked Element Sizes **/
         --header-height: 3rem;
         --footer-height: 13.875rem;
