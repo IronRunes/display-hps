@@ -13,7 +13,7 @@
         /** parchment alternative: #EFE0C5; **/
         --hps-ivory-2:    #F5EBD8;
         --hps-ivory-3:    #EFE0C5;
-        --color-background: var(--hps-ivory);
+        --color-background: var(--hps-ivory-2);
 
         /* Backgrounds and text */
 

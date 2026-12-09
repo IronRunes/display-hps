@@ -134,10 +134,10 @@
         background: #FEFAF3;
         background: linear-gradient(0deg,
             var(--color-background) 0%,
-            var(--color-background) 40%,
-            var(--hps-purple) 40%,
-            var(--hps-purple) 60%,
-            var(--color-background) 60%,
+            var(--color-background) 25%,
+            var(--hps-purple) 25%,
+            var(--hps-purple) 75%,
+            var(--color-background) 75%,
             var(--color-background) 100%);
     }
 
@@ -147,14 +147,14 @@
         --deck-card-ratio: 210 / 297;
 
         /* Primo piano */
-        --deck-front-x: -15%;
+        --deck-front-x: 0%;
         --deck-front-y: 0%;
         --deck-front-scale: 1;
         --deck-front-angle: 0deg;
         --deck-front-opacity: 1;
 
         /* Carta successiva */
-        --deck-back-x: 15%;
+        --deck-back-x: 30%;
         --deck-back-y: 0%;
         --deck-back-scale: 0.65;
         --deck-back-angle: 0deg;

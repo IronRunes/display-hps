@@ -191,6 +191,14 @@ class DisplayCtrl extends Ctrl
         }
     }
 
+
+    public function debug(): void
+    {
+        $this->set('title', 'Debug');
+        $this->set('meta_description', '');
+        $this->set('bodyClass', 'display display-debug');
+    }
+
     /** Watcher Endpoints */
     public function noticeData(): never
     {
@@ -406,4 +414,7 @@ class DisplayCtrl extends Ctrl
         echo $json;
         exit;
     }
+
+
+
 }

@@ -12,50 +12,7 @@
     >
         <section>
 
-            <!-- Webview Checker -->
-            <div id="wv-debug" style="position:relative; top:10px; left:10px; z-index:99999; background:black; color:white; padding:12px; font-size:20px; font-family:monospace;"></div>
 
-            <script>
-                const ua = navigator.userAgent;
-                // Matches "Chrome/114.0.5735.196" which corresponds to the Android System WebView version
-                const match = ua.match(/Chrome\/([\d.]+)/);
-                const webviewVersion = match ? match[1] : "Unknown";
-                const sizes = {
-                    width: window.innerWidth,
-                    height: window.innerHeight,
-                    dpr: window.devicePixelRatio
-                };
-                document.getElementById("wv-debug").innerText =
-                    `WebView Version: ${webviewVersion}\nFull UA: ${ua}\n` +
-                    `Sizes - \ninnerWidth: ${sizes.width}\ninnerHeight: ${sizes.height}\n dpr: ${sizes.dpr}`;
-            </script>
-            <!-- EOF WebView Checker -->
-        <div class="color-test">
-
-            <div style="
-                        width: 200px; height:200px;
-                        padding: 1rem;
-                        background-color: var(--hps-ivory-2);
-                        border: 1px solid var(--hps-gold);
-                        border-radius: 10px;
-                        color: var(--hps-purple);
-                        display: inline-block;
-            ">
-                hps-ivory-2
-            </div>
-
-            <div style="
-                        width: 200px; height:200px;
-                        padding: 1rem;
-                        background-color: var(--hps-ivory-3);
-                        border: 1px solid var(--hps-gold);
-                        border-radius: 10px;
-                        color: var(--hps-purple);
-                        display: inline-block;
-            ">
-                hps-ivory-3
-            </div>
-        </div>
 
 
 
