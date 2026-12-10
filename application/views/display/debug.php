@@ -17,5 +17,13 @@
                 `WebView Version: ${webviewVersion}\nFull UA: ${ua}\n` +
                 `Sizes - \ninnerWidth: ${sizes.width}\ninnerHeight: ${sizes.height}\n dpr: ${sizes.dpr}`;
         </script>
+
+
+        <div class="">
+            <h2>Color Checker</h2>
+            <div style="background-color: #F5EBD8; width: 200px height: 200px;">HPS IVORY 2</div>
+            <div style="background-color: #EFE0C5; width: 200px height: 200px;">HPS IVORY 3</div>
+
+        </div>
     </section>
 </main>
