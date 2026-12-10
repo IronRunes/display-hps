@@ -758,14 +758,14 @@
     }
 
     article[data-clock-skin="square"] h2 {
-        font-size: 2.5vmin;
+        font-size: 24px;
         color: var(--hps-gold);
         font-family: var(--body-font-family);
         text-transform: uppercase;
     }
 
     article[data-clock-skin="round"] h2 {
-        font-size: 2.5vmin;
+        font-size: 24px;
         color: var(--hps-purple);
         font-family: var(--body-font-family);
         text-transform: uppercase;
