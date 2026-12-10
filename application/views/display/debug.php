@@ -21,8 +21,8 @@
 
         <div class="">
             <h2>Color Checker</h2>
-            <div style="background-color: #F5EBD8; width: 200px height: 200px;">HPS IVORY 2</div>
-            <div style="background-color: #EFE0C5; width: 200px height: 200px;">HPS IVORY 3</div>
+            <div style="background-color: #F5EBD8; display: block; padding: 2rem; width: 200px; height: 200px;">HPS IVORY 2</div>
+            <div style="background-color: #EFE0C5; display: block; padding: 2rem; width: 200px; height: 200px;">HPS IVORY 3</div>
 
         </div>
     </section>
