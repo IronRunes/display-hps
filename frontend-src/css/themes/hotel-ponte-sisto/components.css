@@ -81,6 +81,7 @@
 
     /** DISPLAY RULES **/
     #display-main-content {
+        background-color: #F5EBD8;
         .notice-section {
             text-align: center;
             h2 {
