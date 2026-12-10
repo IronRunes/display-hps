@@ -131,14 +131,14 @@
         padding: 0;
         height: 100vh;
         overflow: hidden;
-        background: #FEFAF3;
+        background: #F5EBD8;
         background: linear-gradient(0deg,
-            var(--color-background) 0%,
-            var(--color-background) 25%,
+            #F5EBD8 0%,
+            #F5EBD8 25%,
             var(--hps-purple) 25%,
             var(--hps-purple) 75%,
-            var(--color-background) 75%,
-            var(--color-background) 100%);
+            #F5EBD8 75%,
+            #F5EBD8 100%);
     }
 
     .gallery-player {
@@ -623,6 +623,7 @@
         height: 100vh;
         height: 100dvh;
         overflow: hidden;
+        background-color: var(--hps-ivory-2);
     }
 
     .clocks-display {
@@ -772,8 +773,6 @@
     }
 
     /** Rooms **/
-
-
     .room-display [hidden],
     .rooms-display [hidden] {
         display: none;
