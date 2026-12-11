@@ -296,7 +296,7 @@
 
         --weather-padding: 3.5vmin;
         --weather-section-gap: 4vmin;
-        --weather-icon-size: 6vmin;
+        --weather-icon-size: 10vmin;
         --weather-current-size: 14vmin;
 
         box-sizing: border-box;
@@ -407,6 +407,8 @@
 
     .weather-current__temperature {
         font-size: var(--weather-current-size);
+        font-family: var(--heading-font-family);
+        letter-spacing: -0.1em;
         line-height: 1;
     }
 
@@ -427,7 +429,7 @@
     .weather-hours__list {
         display: grid;
         grid-template-columns: repeat(8, minmax(0, 1fr));
-        gap: 1vmin;
+        gap: 0;
     }
 
     .weather-hour {
@@ -440,6 +442,7 @@
 
     .weather-hour time {
         white-space: nowrap;
+        font-family: var(--heading-font-family);
     }
 
     .weather-hour__icon {
@@ -449,11 +452,11 @@
 
     .weather-hour__rain {
         min-height: 1.2em;
-        font-size: 1.4vmin;
+        font-size: 1.8vmin;
     }
 
     .weather-hour__temperature {
-        font-size: 2.7vmin;
+        font-size: 3vmin;
     }
 
     /* Domani e dopodomani */
@@ -492,6 +495,7 @@
     .weather-day__temperature {
         font-size: 6vmin;
         line-height: 1;
+        font-family: var(--heading-font-family);
     }
 
     .weather-day__range {
@@ -505,7 +509,7 @@
 
     .weather-day__slots {
         display: grid;
-        gap: 1.6vmin;
+        gap: 0.5vmin;
     }
 
     .weather-slot {
@@ -518,10 +522,12 @@
         font-size: 2.4vmin;
         white-space: nowrap;
     }
-
+    .weather-slot time {
+        font-family: var(--heading-font-family);
+    }
     .weather-slot img {
-        width: 3.5vmin;
-        height: 3.5vmin;
+        width: 7vmin;
+        height: 7vmin;
     }
 
     /* Messaggio in assenza di cache */
