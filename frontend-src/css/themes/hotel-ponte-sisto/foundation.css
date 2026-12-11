@@ -1,7 +1,7 @@
 @layer theme {
     :root {
         /* Palette */
-        --hps-purple:    #56004E; /* oklch(0.31246 0.14021 333.146);   */
+        --hps-purple:    #532853; /* #56004E; /* oklch(0.31246 0.14021 333.146);   */
         --hps-gold:      #C5960B; /* oklch(0.69853 0.14105 85.726);    */
         --hps-gold-dark: #8F6B08; /* oklch(0.54933 0.11031 84.655);    */
         --hps-white:     #FFFFFF; /* oklch(1 0 0);                     */
